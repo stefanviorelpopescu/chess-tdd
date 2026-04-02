@@ -39,12 +39,31 @@ public class Pawn {
         return this.pieceColor;
     }
 
-    private void setPieceColor(PieceColor value) {
+    public void setPieceColor(PieceColor value) {
         pieceColor = value;
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        if(movementType == MovementType.MOVE){
+            if(newX!=xCoordinate || newY!=yCoordinate+1 ||!chessBoard.isLegalBoardPosition(newX, newY)|| chessBoard.getPieces()[newX][newY]!=null)
+                throw new UnsupportedOperationException("Invalid move") ;
+            else
+                chessBoard.add(this, newX, newY, this.pieceColor);
+        }
+        else if(movementType == MovementType.CAPTURE){
+            if(newX < 0 || newX >= ChessBoard.BOARD_WIDTH || newY < 0 || newY >=ChessBoard.BOARD_HEIGHT )
+                throw new UnsupportedOperationException("Invalid capture") ;
+            else
+                if(newY!=yCoordinate+1 || (newX!=xCoordinate-1 && newX!=xCoordinate+1))
+                    throw new UnsupportedOperationException("Invalid capture");
+                else
+                    if(chessBoard.getPieces()[newX][newY] == null)
+                        throw new UnsupportedOperationException("Invalid capture");
+                    else {
+                        chessBoard.add(this, newX, newY, this.pieceColor);
+                    }
+        }
+
     }
 
     @Override
