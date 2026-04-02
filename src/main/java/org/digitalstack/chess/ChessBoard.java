@@ -12,19 +12,31 @@ public class ChessBoard {
     }
 
     public void add(Pawn pawn, int xCoordinate, int yCoordinate, PieceColor pieceColor) {
+        pawn.setPieceColor(pieceColor);
         if(isLegalBoardPosition(xCoordinate, yCoordinate)){
-            pawn.setPieceColor(pieceColor);
-            pawn.setChessBoard(this);
-            pawn.setXCoordinate(xCoordinate);
-            pawn.setYCoordinate(yCoordinate);
-            pieces[xCoordinate][yCoordinate] = pawn;
+            if(pieces[xCoordinate][yCoordinate] != null) {
+                pawn.setXCoordinate(-1);
+                pawn.setYCoordinate(-1);
+            }
+            else {
+                pawn.setChessBoard(this);
+                pawn.setXCoordinate(xCoordinate);
+                pawn.setYCoordinate(yCoordinate);
+                pieces[xCoordinate][yCoordinate] = pawn;
+            }
         }
-        else
-            throw new UnsupportedOperationException("Invalid coordinates");
+        else{
+            pawn.setXCoordinate(-1);
+            pawn.setYCoordinate(-1);
+        }
     }
 
     public Pawn[][] getPieces() {
         return pieces;
+    }
+
+    public void removePawn(int xCoordinate, int yCoordinate) {
+        pieces[xCoordinate][yCoordinate] = null;
     }
 
     public boolean isLegalBoardPosition(int xCoordinate, int yCoordinate) {

@@ -45,23 +45,17 @@ public class Pawn {
 
     public void move(MovementType movementType, int newX, int newY) {
         if(movementType == MovementType.MOVE){
-            if(newX!=xCoordinate || newY!=yCoordinate+1 ||!chessBoard.isLegalBoardPosition(newX, newY)|| chessBoard.getPieces()[newX][newY]!=null)
-                throw new UnsupportedOperationException("Invalid move") ;
-            else
+            if(newX==xCoordinate && newY==yCoordinate-1 && chessBoard.isLegalBoardPosition(newX, newY) && chessBoard.getPieces()[newX][newY]==null)
                 chessBoard.add(this, newX, newY, this.pieceColor);
         }
         else if(movementType == MovementType.CAPTURE){
-            if(newX < 0 || newX >= ChessBoard.BOARD_WIDTH || newY < 0 || newY >=ChessBoard.BOARD_HEIGHT )
-                throw new UnsupportedOperationException("Invalid capture") ;
-            else
-                if(newY!=yCoordinate+1 || (newX!=xCoordinate-1 && newX!=xCoordinate+1))
-                    throw new UnsupportedOperationException("Invalid capture");
-                else
-                    if(chessBoard.getPieces()[newX][newY] == null)
-                        throw new UnsupportedOperationException("Invalid capture");
-                    else {
+            if(newX >= 0 && newX < ChessBoard.BOARD_WIDTH && newY >= 0 && newY < ChessBoard.BOARD_HEIGHT )
+                if(newY==yCoordinate-1 && (newX==xCoordinate-1 || newX==xCoordinate+1))
+                    if(chessBoard.getPieces()[newX][newY] != null){
+                        chessBoard.removePawn(newX, newY);
                         chessBoard.add(this, newX, newY, this.pieceColor);
                     }
+
         }
 
     }
