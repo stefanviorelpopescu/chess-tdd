@@ -44,7 +44,32 @@ public class Pawn {
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        // throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+
+        /// if the new position are not within the grid, stop
+        if(!chessBoard.isLegalBoardPosition(newX, newY)) {
+            return;
+        }
+        /// a pawn can only move forward, meaning the x should remain the same
+        if(xCoordinate != newX) {
+            return;
+        }
+        /// actual movement
+        if (movementType == MovementType.MOVE) {
+            int nextY;
+
+            if(pieceColor == PieceColor.BLACK) {
+                nextY = yCoordinate--;
+            } else {
+                nextY = yCoordinate++;
+            }
+            if(newY != nextY) {
+                return;
+            }
+            if(chessBoard != null){
+                yCoordinate = newY;
+            }
+        }
     }
 
     @Override
