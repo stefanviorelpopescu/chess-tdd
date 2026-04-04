@@ -44,7 +44,11 @@ public class Pawn {
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        if(movementType == MovementType.MOVE){
+            if(this.xCoordinate == newX){
+                this.yCoordinate = newY;
+            }
+        }
     }
 
     @Override
