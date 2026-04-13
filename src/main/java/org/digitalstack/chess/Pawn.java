@@ -44,7 +44,16 @@ public class Pawn {
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        // regulile de deplasare a pieselor in functie de culoare
+        if(pieceColor.equals(PieceColor.BLACK)){
+            if(movementType.equals(MovementType.MOVE) && newY == yCoordinate - 1){
+                setYCoordinate(newY);
+            }
+        } else if(pieceColor.equals(PieceColor.WHITE)){
+            if(movementType.equals(MovementType.MOVE) && newY == yCoordinate + 1){
+                setYCoordinate(newY);
+            }
+        }
     }
 
     @Override
