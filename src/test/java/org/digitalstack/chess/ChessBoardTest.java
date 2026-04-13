@@ -12,16 +12,19 @@ public class ChessBoardTest {
     @Before
     public void setUp()
     {
+
         testSubject = new ChessBoard();
     }
 
     @Test
     public void testHas_BoardWidth_of_7() {
+
         assertEquals(7, ChessBoard.BOARD_HEIGHT);
     }
 
     @Test
     public void testHas_BoardHeight_of_7() {
+
         assertEquals(7, ChessBoard.BOARD_HEIGHT);
     }
 
