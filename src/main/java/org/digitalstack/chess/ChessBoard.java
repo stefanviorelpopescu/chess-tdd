@@ -19,9 +19,9 @@ public class ChessBoard {
             return;
         }
 
+        pawn.setChessBoard(this);
         pawn.setXCoordinate(xCoordinate);
         pawn.setYCoordinate(yCoordinate);
-        pawn.setChessBoard(this);
         pieces[xCoordinate][yCoordinate] = pawn;
 
     }
