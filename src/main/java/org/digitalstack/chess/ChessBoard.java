@@ -12,10 +12,33 @@ public class ChessBoard {
     }
 
     public void add(Pawn pawn, int xCoordinate, int yCoordinate, PieceColor pieceColor) {
-        throw new UnsupportedOperationException("Need to implement ChessBoard.add()");
+        if (!isLegalBoardPosition(xCoordinate, yCoordinate)) {
+            pawn.setXCoordinate(-1);
+            pawn.setYCoordinate(-1);
+            return;
+        }
+
+        // avoids duplicates
+        if (pieces[xCoordinate][yCoordinate] != null) {
+            pawn.setXCoordinate(-1);
+            pawn.setYCoordinate(-1);
+            return;
+        }
+
+        pawn.setXCoordinate(xCoordinate);
+        pawn.setYCoordinate(yCoordinate);
+        pawn.setChessBoard(this);
+
+        pieces[xCoordinate][yCoordinate] = pawn;
     }
 
     public boolean isLegalBoardPosition(int xCoordinate, int yCoordinate) {
-        throw new UnsupportedOperationException("Need to implement ChessBoard.IsLegalBoardPosition()");
+        if(xCoordinate >= 0 && xCoordinate < BOARD_WIDTH &&
+                yCoordinate >= 0 && yCoordinate < BOARD_HEIGHT) {
+            return true;
+        }
+        else{
+            return false;
+        }
     }
 }
