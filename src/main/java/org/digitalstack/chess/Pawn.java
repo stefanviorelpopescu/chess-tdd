@@ -44,7 +44,15 @@ public class Pawn {
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        if (movementType == MovementType.MOVE) {
+            if (newX == xCoordinate && chessBoard.isLegalBoardPosition(newX, newY)) {
+                if (pieceColor == PieceColor.BLACK && yCoordinate - newY == 1) {
+                    this.yCoordinate = newY;
+                } else if (pieceColor == PieceColor.WHITE && newY - yCoordinate == 1) {
+                    this.yCoordinate = newY;
+                }
+            }
+        }
     }
 
     @Override
