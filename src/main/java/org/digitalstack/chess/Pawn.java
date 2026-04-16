@@ -44,7 +44,18 @@ public class Pawn {
     }
 
     public void move(MovementType movementType, int newX, int newY) {
-        throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        //throw new UnsupportedOperationException("Need to implement Pawn.move()") ;
+        if(chessBoard.isLegalBoardPosition(newX, newY)){
+            if(movementType == movementType.MOVE) {
+                if (chessBoard.getPiece(newX, newY) == null) {
+                    chessBoard.movePiece(this, newX, newY);
+                }
+            }else if(movementType == movementType.CAPTURE){
+                if (chessBoard.getPiece(newX, newY) != null) {
+                    chessBoard.movePiece(this, newX, newY);
+                }
+            }
+        }
     }
 
     @Override
